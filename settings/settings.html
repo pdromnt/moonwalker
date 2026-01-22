@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moonwalker Settings</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+
+<body data-theme="light">
+    <div class="settings-container">
+        <header>
+            <h1>Moonwalker</h1>
+            <p class="subtitle">Configure your preferences</p>
+        </header>
+
+        <div class="glass-panel">
+            <h2>Printer Connection</h2>
+            <div class="form-group">
+                <label for="printerIp">Printer Address (IP or Hostname)</label>
+                <input type="text" id="printerIp" placeholder="e.g. 192.168.1.100 or printer.local">
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <h2>Webcam Settings</h2>
+            <div class="toggle-group">
+                <div>
+                    <label style="margin-bottom: 0; color: var(--text-primary);">Show Webcam</label>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary);">Enable webcam stream in the popup</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="showWebcam">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div id="webcamConfig" class="form-group" style="margin-top: 16px;">
+                <div class="toggle-group" style="margin-bottom: 12px; padding: 0;">
+                    <div>
+                        <label style="margin-bottom: 0; color: var(--text-primary);">Use Default Webcam URL</label>
+                        <p style="font-size: 0.75rem; color: var(--text-secondary);">Automatically use default
+                            webcam address
+                        </p>
+                    </div>
+                    <label class="switch">
+                        <input type="checkbox" id="useDefaultWebcamUrl">
+                        <span class="slider"></span>
+                    </label>
+                </div>
+
+                <label for="webcamUrl">Webcam URL</label>
+                <input type="url" id="webcamUrl" placeholder="e.g. http://192.168.1.100/webcam/">
+
+                <label style="margin-top: 16px;">Stream Mode</label>
+                <div class="select-group">
+                    <label class="radio-card">
+                        <input type="radio" name="webcamMode" value="snapshot" checked>
+                        <div class="radio-content">
+                            <span>Snapshot</span>
+                        </div>
+                    </label>
+                    <label class="radio-card">
+                        <input type="radio" name="webcamMode" value="stream">
+                        <div class="radio-content">
+                            <span>Stream</span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-panel">
+            <h2>Appearance</h2>
+            <div class="toggle-group">
+                <div>
+                    <label style="margin-bottom: 0; color: var(--text-primary);">Dark Theme</label>
+                    <p style="font-size: 0.75rem; color: var(--text-secondary);">Use a dark interface</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="darkTheme">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="save-bar">
+            <span id="statusMsg">Settings saved!</span>
+            <button id="saveBtn" class="primary-btn">Save Settings</button>
+        </div>
+    </div>
+    <script type="module" src="settings.js"></script>
+</body>
+
+</html>
